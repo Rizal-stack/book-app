@@ -1,5 +1,4 @@
-
-import { Star, BookOpen, Clock } from 'lucide-react';
+import { Star, BookOpen, Clock, Trash2 } from 'lucide-react'; // ← Tambahkan Trash2
 
 interface Book {
   id: number;
@@ -15,16 +14,25 @@ interface Book {
 interface BookCardProps {
   book: Book;
   variant?: 'default' | 'compact' | 'library' | 'discover';
+  onDelete?: (bookId: number) => void; // ← TAMBAHKAN INI
 }
 
-const BookCard = ({ book, variant = 'default' }: BookCardProps) => {
+const BookCard = ({ book, variant = 'default', onDelete }: BookCardProps) => {
   if (variant === 'compact') {
     return (
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all duration-200 hover:scale-105">
         <div className="aspect-[3/4] bg-gradient-to-br from-blue-100 to-purple-100 relative">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <BookOpen className="text-blue-500" size={32} />
-          </div>
+          {book.cover ? (
+            <img 
+              src={book.cover} 
+              alt={book.title}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <BookOpen className="text-blue-500" size={32} />
+            </div>
+          )}
           <div className="absolute top-2 right-2 bg-white/90 rounded-full px-2 py-1">
             <span className="text-xs font-medium text-gray-700">{book.rating}★</span>
           </div>
@@ -39,11 +47,33 @@ const BookCard = ({ book, variant = 'default' }: BookCardProps) => {
 
   if (variant === 'library') {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden relative group">
+        {/* ← TAMBAHKAN DELETE BUTTON DI SINI */}
+        {onDelete && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(book.id);
+            }}
+            className="absolute top-2 right-2 z-10 bg-red-500 hover:bg-red-600 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-lg"
+            aria-label="Delete book"
+          >
+            <Trash2 size={10} />
+          </button>
+        )}
+        
         <div className="aspect-[3/4] bg-gradient-to-br from-green-100 to-blue-100 relative">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <BookOpen className="text-green-500" size={28} />
-          </div>
+          {book.cover ? (
+            <img 
+              src={book.cover} 
+              alt={book.title}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <BookOpen className="text-green-500" size={28} />
+            </div>
+          )}
           <div className={`absolute top-2 left-2 px-2 py-1 rounded-full text-xs font-medium ${
             book.status === 'read' ? 'bg-green-100 text-green-700' :
             book.status === 'reading' ? 'bg-blue-100 text-blue-700' :
@@ -71,8 +101,18 @@ const BookCard = ({ book, variant = 'default' }: BookCardProps) => {
     return (
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md transition-all duration-200">
         <div className="flex space-x-3">
-          <div className="w-16 h-20 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg flex items-center justify-center flex-shrink-0">
-            <BookOpen className="text-purple-500" size={24} />
+          <div className="w-16 h-20 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg overflow-hidden flex-shrink-0">
+            {book.cover ? (
+              <img 
+                src={book.cover} 
+                alt={book.title}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <BookOpen className="text-purple-500" size={24} />
+              </div>
+            )}
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="font-semibold text-gray-800 mb-1 line-clamp-2">{book.title}</h3>
@@ -95,8 +135,18 @@ const BookCard = ({ book, variant = 'default' }: BookCardProps) => {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
       <div className="flex space-x-4">
-        <div className="w-20 h-28 bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-          <BookOpen className="text-blue-500" size={28} />
+        <div className="w-20 h-28 bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg overflow-hidden flex-shrink-0">
+          {book.cover ? (
+            <img 
+              src={book.cover} 
+              alt={book.title}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <BookOpen className="text-blue-500" size={28} />
+            </div>
+          )}
         </div>
         <div className="flex-1">
           <h3 className="font-semibold text-gray-800 mb-1">{book.title}</h3>

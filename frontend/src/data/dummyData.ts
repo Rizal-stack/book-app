@@ -1,10 +1,9 @@
-
 export const books = [
   {
     id: 1,
     title: "The Great Gatsby",
     author: "F. Scott Fitzgerald",
-    cover: "",
+    cover: "https://covers.openlibrary.org/b/id/7222246-L.jpg",
     rating: 4.2,
     pages: 180,
     genre: "Classic",
@@ -14,7 +13,7 @@ export const books = [
     id: 2,
     title: "To Kill a Mockingbird",
     author: "Harper Lee",
-    cover: "",
+    cover: "https://covers.openlibrary.org/b/id/8228691-L.jpg",
     rating: 4.8,
     pages: 376,
     genre: "Fiction",
@@ -24,7 +23,7 @@ export const books = [
     id: 3,
     title: "1984",
     author: "George Orwell",
-    cover: "",
+    cover: "https://covers.openlibrary.org/b/id/7222246-L.jpg",
     rating: 4.6,
     pages: 328,
     genre: "Dystopian",
@@ -34,7 +33,7 @@ export const books = [
     id: 4,
     title: "Pride and Prejudice",
     author: "Jane Austen",
-    cover: "",
+    cover: "https://covers.openlibrary.org/b/id/8235657-L.jpg",
     rating: 4.4,
     pages: 432,
     genre: "Romance",
@@ -44,7 +43,7 @@ export const books = [
     id: 5,
     title: "The Catcher in the Rye",
     author: "J.D. Salinger",
-    cover: "",
+    cover: "https://covers.openlibrary.org/b/id/8228269-L.jpg",
     rating: 3.8,
     pages: 277,
     genre: "Coming-of-age",
@@ -54,7 +53,7 @@ export const books = [
     id: 6,
     title: "Harry Potter and the Sorcerer's Stone",
     author: "J.K. Rowling",
-    cover: "",
+    cover: "https://covers.openlibrary.org/b/id/10521270-L.jpg",
     rating: 4.7,
     pages: 309,
     genre: "Fantasy",
@@ -64,7 +63,7 @@ export const books = [
     id: 7,
     title: "The Lord of the Rings",
     author: "J.R.R. Tolkien",
-    cover: "",
+    cover: "https://covers.openlibrary.org/b/id/8479786-L.jpg",
     rating: 4.9,
     pages: 1216,
     genre: "Fantasy",
@@ -74,7 +73,7 @@ export const books = [
     id: 8,
     title: "Dune",
     author: "Frank Herbert",
-    cover: "",
+    cover: "https://covers.openlibrary.org/b/id/8822813-L.jpg",
     rating: 4.3,
     pages: 688,
     genre: "Sci-Fi",
@@ -87,6 +86,7 @@ export const currentlyReading = [
     id: 1,
     title: "Atomic Habits",
     author: "James Clear",
+    cover: "https://covers.openlibrary.org/b/id/12654045-L.jpg", // Cover Atomic Habits yang asli
     currentPage: 120,
     totalPages: 320,
     lastRead: "2 hours ago"
@@ -95,6 +95,7 @@ export const currentlyReading = [
     id: 2,
     title: "The Seven Husbands of Evelyn Hugo",
     author: "Taylor Jenkins Reid",
+    cover: "https://covers.openlibrary.org/b/id/12548466-L.jpg", // Cover The Seven Husbands yang asli
     currentPage: 45,
     totalPages: 400,
     lastRead: "Yesterday"
@@ -103,6 +104,7 @@ export const currentlyReading = [
     id: 3,
     title: "Project Hail Mary",
     author: "Andy Weir",
+    cover: "https://covers.openlibrary.org/b/id/12870826-L.jpg", // Cover Project Hail Mary yang asli
     currentPage: 200,
     totalPages: 496,
     lastRead: "3 days ago"
